@@ -12,7 +12,7 @@ make -C "$OM" install
 if [ -f "$OM/remotion-composer/package-lock.json" ]; then npm --prefix "$OM/remotion-composer" ci; else npm --prefix "$OM/remotion-composer" install; fi
 "$OM/.venv/bin/python" -m pip install piper-tts
 if [ ! -f "$OM/.env" ]; then cp "$OM/.env.example" "$OM/.env"; fi
-python "$ROOT/scripts/prepare_openmontage.py" --openmontage-dir "$OM"
+"$OM/.venv/bin/python" "$ROOT/scripts/prepare_openmontage.py" --openmontage-dir "$OM"
 cd "$OM"
 .venv/bin/python - <<'PY'
 import json
