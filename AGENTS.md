@@ -1,40 +1,54 @@
 # Repository Agent Instructions
 
-## YouTube documentary project
+## Active YouTube channel project
 
-When working in `youtube-documentary/`, use **OpenMontage** as the production system. Do not use Creative Claw, do not replace the brief with an all-motion-graphics video, and do not restart the project from scratch.
+The active channel direction is **Extraordinary True Stories**. The current launch episode is:
 
-Read these files first:
-1. `youtube-documentary/OPENMONTAGE_EXECUTION_BRIEF.md`
-2. `youtube-documentary/OPENMONTAGE_LOCAL_PATCH.md`
-3. `youtube-documentary/01_RESEARCH_AND_FACT_CHECK.md`
-4. `youtube-documentary/02_SCRIPT_EN.md`
-5. `youtube-documentary/03_STORYBOARD.md`
-6. `youtube-documentary/05_ASSET_AND_RIGHTS_LOG.md`
+`youtube-documentary/episodes/001-three-true-stories/`
 
-Use the official upstream repository as a separate checkout:
-- https://github.com/OpenMontageInc/OpenMontage
-- Pinned reference commit: `816c0f8aa4ab23ca1b0363282592a6441a1efd28`
+Read these first:
+1. `youtube-documentary/episodes/001-three-true-stories/07_PRODUCTION_STATUS.md`
+2. `youtube-documentary/episodes/001-three-true-stories/05_OPENMONTAGE_EXECUTION_BRIEF.md`
+3. `youtube-documentary/episodes/001-three-true-stories/01_RESEARCH_AND_FACT_CHECK.md`
+4. `youtube-documentary/episodes/001-three-true-stories/02_SCRIPT_EN.md`
+5. `youtube-documentary/episodes/001-three-true-stories/03_STORYBOARD.md`
+6. `youtube-documentary/episodes/001-three-true-stories/04_ASSET_AND_RIGHTS_LOG.md`
 
-Do not copy or vendor OpenMontage source into this repository. Its upstream license is AGPL-3.0; preserve the upstream notices and keep the checkout separate.
+## Required production system
+
+Use **OpenMontage** through the existing GitHub repository and Codespaces environment.
+
+Official upstream:
+https://github.com/OpenMontageInc/OpenMontage
+
+Do not use Creative Claw. Do not switch to an unrelated video-generation or editing service. Do not start a new repository or duplicate Codespace. Reuse the existing Codespace if it is running.
+
+The existing project-specific setup is documented in:
+- `.devcontainer/devcontainer.json`
+- `scripts/setup_openmontage.sh`
+- `scripts/prepare_openmontage.py`
+- `youtube-documentary/OPENMONTAGE_LOCAL_PATCH.md`
+
+The upstream OpenMontage checkout must remain separate under `.openmontage/`; do not vendor its AGPL-3.0 source into this repository.
 
 ## Editorial requirements
 
-- This is a narrated, approximately 10-minute, English-language factual documentary.
-- Real moving footage must be the visual anchor. Target mix: 70% real video footage, 20% genuine archival stills/documents, 10% restrained motion graphics. These are editorial targets, not rigid quotas.
-- Use motion graphics only for a small number of maps, timelines, legal figures, captions and transitions.
-- Do not use generated video as a substitute for real footage by default.
-- Do not present generic stock footage or generated reconstructions as authentic footage of the 2012 theft.
-- Never invent dialogue, private thoughts, exact movements, routes, timestamps, CCTV, police actions or courtroom scenes.
-- Keep the C$18m+ market value, C$10m resale income, nearly C$1m stated personal profit and C$9,171,397.57 final fine distinct.
-- Keep source URLs, creator/rights holder, licence and usage notes for every asset.
-- No paid provider, model or subscription may be used without explicit user approval.
-- Do not publish or upload to YouTube without explicit user approval.
+- Real story-based documentary, not an all-motion-graphics explainer.
+- Target runtime for the launch episode: 18–24 minutes.
+- Natural American English narration.
+- Editorial visual mix: 30% licensed moving footage, 25% AI-generated illustrative reenactments, 20% archival photographs/documents, 15% restrained motion graphics, 10% titles/transitions.
+- These percentages are targets, not evidence of assets already acquired.
+- Label AI-generated reenactments clearly; never present them as authentic archival footage.
+- No invented dialogue, private thoughts, fake CCTV, fabricated official documents or unsupported claims.
+- Preserve Indigenous context in the Poyais story; distinguish the real Mosquitia territory from MacGregor's fictionalized sovereign-state claims.
+- Record asset provenance, licence, creator/rightsholder, date checked and scene/timecode.
+- No paid provider/model without explicit user approval.
+- No YouTube upload or publication without explicit user approval.
 
-## OpenMontage pipeline
+## Legacy project
 
-Use the built-in `hybrid` pipeline with `broll_footage` as the anchor medium and narration, subtitles, music, maps and legal graphics as support layers. Apply the local manifest patch described in `OPENMONTAGE_LOCAL_PATCH.md` so the asset stage can use OpenMontage's real-footage retrieval tools.
+The previous maple-syrup-heist project is paused and retained as legacy material. Do not delete its research or overwrite its facts. It is not the current launch episode.
 
-Do not select the built-in `documentary-montage` pipeline for this episode: its own executive-producer guide describes it as a 30–180 second non-narrative montage. It is not the right fit for this 10-minute narrated story.
+## Honest reporting
 
-Follow OpenMontage's `AGENT_GUIDE.md`, the selected pipeline manifest, all stage director skills, preflight, review gates and checkpoint protocol. Do not claim a render exists until the MP4 has been rendered, opened and inspected.
+Report only actions that actually happened. Distinguish repository files created from runtime setup, media acquisition, rendering and inspection. Never claim an MP4 exists unless it has been rendered and inspected.
