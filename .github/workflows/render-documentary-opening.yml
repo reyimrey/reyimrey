@@ -1,12 +1,12 @@
 name: Render Documentary Opening
 
 on:
+  # Rendering is deliberately opt-in: normal source edits must not trigger a new render.
   push:
     branches:
       - main
     paths:
-      - "youtube-documentary/**"
-      - ".github/workflows/render-documentary-opening.yml"
+      - "youtube-documentary/RENDER_NOW"
   workflow_dispatch:
 
 permissions:
@@ -16,7 +16,7 @@ permissions:
 jobs:
   render-opening:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -26,37 +26,64 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install render dependencies
+      - name: Cache HyperFrames and browser
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/hyperframes/chrome
+          key: hyperframes-${{ runner.os }}-0.10.42-v1
+          restore-keys: |
+            hyperframes-${{ runner.os }}-0.10.42-
+
+      - name: Install only missing render dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-liberation
+          if ! command -v ffmpeg >/dev/null 2>&1 || ! command -v ffprobe >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          if ! command -v fc-list >/dev/null 2>&1 || [ -z "$(fc-list | head -n 1)" ]; then
+            sudo apt-get update
+            sudo apt-get install -y fonts-dejavu-core fonts-liberation
+          fi
 
       - name: Check HyperFrames environment
-        run: npx --yes hyperframes@latest doctor --json
+        run: npx --yes hyperframes@0.10.42 doctor --json
 
       - name: Ensure headless Chrome
-        run: npx --yes hyperframes@latest browser ensure
+        run: npx --yes hyperframes@0.10.42 browser ensure
 
       - name: Check the project
         run: |
           mkdir -p youtube-documentary/renders
-          npx --yes hyperframes@latest check youtube-documentary --json --no-craft > youtube-documentary/renders/check-report.json
+          npx --yes hyperframes@0.10.42 check youtube-documentary --json --no-craft > youtube-documentary/renders/check-report.json
 
       - name: Render the 45-second opening
         run: |
-          npx --yes hyperframes@latest render youtube-documentary \
+          npx --yes hyperframes@0.10.42 render youtube-documentary \
             --output youtube-documentary/renders/episode-001-opening.mp4 \
             --fps 24 \
             --quality high \
             --workers 1
 
-      - name: Inspect rendered file
+      - name: Inspect and validate rendered file
         run: |
           ffprobe -v error \
             -show_entries format=duration,size \
             -show_entries stream=codec_name,width,height,r_frame_rate \
             -of json youtube-documentary/renders/episode-001-opening.mp4 \
             > youtube-documentary/renders/render-probe.json
+          node -e '
+            const fs = require("fs");
+            const p = JSON.parse(fs.readFileSync("youtube-documentary/renders/render-probe.json", "utf8"));
+            const v = p.streams.find(s => s.codec_name === "h264");
+            const d = Number(p.format.duration);
+            if (!v || v.width !== 1920 || v.height !== 1080 || v.r_frame_rate !== "24/1" || Math.abs(d - 45) > 0.1) {
+              console.error("Render validation failed", p);
+              process.exit(1);
+            }
+            console.log("Validated: 45s, 1920x1080, H.264, 24 fps");
+          '
           cat youtube-documentary/renders/render-probe.json
 
       - name: Upload opening video and reports
