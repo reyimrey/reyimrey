@@ -1,0 +1,41 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; color:#f0eadf; background:radial-gradient(ellipse at 72% 45%,#29363c 0%,#151e23 43%,#080c0f 100%); }
+    .clip { position:absolute; inset:0; visibility:hidden; }
+    .grain { position:absolute; inset:0; opacity:.09; background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.08) 4px),repeating-linear-gradient(90deg,transparent 0 5px,rgba(255,255,255,.035) 6px); }
+    .topline { position:absolute; left:120px; right:120px; top:82px; height:2px; background:rgba(240,234,223,.28); }
+    .kicker { font:700 22px Inter,Arial,sans-serif; letter-spacing:7px; text-transform:uppercase; color:#d49a4e; }
+    .headline { font:800 142px/0.9 Oswald,Impact,sans-serif; letter-spacing:-2px; text-transform:uppercase; color:#f0eadf; }
+    .subline { font:500 25px Inter,Arial,sans-serif; letter-spacing:3px; text-transform:uppercase; color:#b7c0bf; }
+    .barrel { position:absolute; width:210px; height:340px; border:5px solid #667176; border-radius:52px/34px; background:linear-gradient(90deg,#10171b 0%,#424c50 17%,#1b252a 42%,#4a5559 68%,#11191d 100%); box-shadow:0 35px 80px #0009,inset 0 0 30px #000a; }
+    .barrel:before,.barrel:after { content:""; position:absolute; left:-5px; right:-5px; height:20px; border:5px solid #657176; border-radius:50%; background:#1a252a; }
+    .barrel:before { top:24px; } .barrel:after { bottom:24px; }
+    .band { position:absolute; left:0; right:0; top:49%; height:9px; background:#7d898c; opacity:.65; }
+    .label { position:absolute; left:120px; bottom:82px; font:600 19px Inter,Arial,sans-serif; letter-spacing:5px; color:#a6b0af; text-transform:uppercase; }
+  </style>
+  <div id="root" data-composition-id="scene-01" data-start="0" data-width="1920" data-height="1080">
+    <div class="grain"></div><div class="topline"></div>
+    <div id="s1-barrel-back" class="clip" data-start="0" data-duration="9" data-track-index="0">
+      <div class="barrel" style="left:1230px;top:410px;opacity:.55;transform:scale(.88)"><div class="band"></div></div>
+      <div class="barrel" style="left:1510px;top:470px;opacity:.38;transform:scale(.76)"><div class="band"></div></div>
+    </div>
+    <div id="s1-hero" class="clip" data-start="0" data-duration="9" data-track-index="1">
+      <div class="barrel" style="left:1320px;top:330px;width:260px;height:420px"><div class="band"></div></div>
+    </div>
+    <div id="s1-copy" class="clip" data-start="0" data-duration="9" data-track-index="2">
+      <div id="s1-kicker" class="kicker" style="position:absolute;left:130px;top:178px">Quebec, Canada · July 2012</div>
+      <div id="s1-headline" class="headline" style="position:absolute;left:120px;top:330px">A warehouse<br>full of secrets.</div>
+      <div class="label">An ordinary inventory check. An extraordinary discovery.</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused:true });
+    tl.fromTo("#s1-barrel-back .barrel",{y:45,opacity:0},{y:0,opacity:0.48,duration:0.9,stagger:0.14,ease:"power3.out"},0.2);
+    tl.fromTo("#s1-hero .barrel",{y:70,scale:0.9,opacity:0},{y:0,scale:1,opacity:1,duration:1.1,ease:"power3.out"},0.45);
+    tl.fromTo("#s1-kicker",{y:18,opacity:0},{y:0,opacity:1,duration:0.55,ease:"power2.out"},0.35);
+    tl.fromTo("#s1-headline",{x:-48,opacity:0},{x:0,opacity:1,duration:0.8,ease:"power3.out"},0.72);
+    tl.set({}, {},9);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-01"] = tl;
+  </script>
+</template>
