@@ -1,0 +1,33 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; color:#f0eadf; background:radial-gradient(ellipse at 55% 48%,#273238 0%,#11191e 52%,#080c0f 100%); }
+    .clip { position:absolute; inset:0; visibility:hidden; }
+    .kicker { font:700 21px Inter,Arial,sans-serif; letter-spacing:6px; text-transform:uppercase; color:#d49a4e; }
+    .number { font:800 286px/.85 Oswald,Impact,sans-serif; letter-spacing:-5px; color:#d49a4e; }
+    .label { font:700 39px Inter,Arial,sans-serif; letter-spacing:7px; text-transform:uppercase; color:#f0eadf; }
+    .sub { font:500 22px Inter,Arial,sans-serif; color:#aab4b4; letter-spacing:2px; }
+    .grid { position:absolute; right:115px; top:190px; width:560px; height:690px; opacity:.22; background-image:linear-gradient(#8a9698 1px,transparent 1px),linear-gradient(90deg,#8a9698 1px,transparent 1px); background-size:56px 56px; mask-image:linear-gradient(90deg,transparent,#000 35%); }
+    .line { position:absolute; left:130px; bottom:195px; width:720px; height:3px; background:linear-gradient(90deg,#d49a4e,transparent); }
+  </style>
+  <div id="root" data-composition-id="scene-03" data-start="0" data-width="1920" data-height="1080">
+    <div class="grid"></div>
+    <div id="s3-evidence" class="clip" data-start="0" data-duration="9" data-track-index="1">
+      <div class="kicker" style="position:absolute;left:130px;top:178px">The scale of the theft</div>
+      <div id="s3-number" class="number" style="position:absolute;left:112px;top:345px">0</div>
+      <div class="label" style="position:absolute;left:130px;top:690px">Barrels of maple syrup</div>
+      <div class="sub" style="position:absolute;left:130px;top:775px">Confirmed in the Supreme Court record</div>
+      <div class="line"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused:true });
+    const counter = { value:0 };
+    tl.fromTo(counter,{value:0},{value:9571,duration:1.35,ease:"power2.out",onUpdate:()=>{document.querySelector("#s3-number").textContent=Math.round(counter.value).toLocaleString("en-US");}},0.55);
+    tl.fromTo("#s3-number",{y:35,opacity:0,scale:0.94},{y:0,opacity:1,scale:1,duration:0.7,ease:"power3.out"},0.35);
+    tl.fromTo("#s3-evidence .label",{x:-20,opacity:0},{x:0,opacity:1,duration:0.55,ease:"power2.out"},1.05);
+    tl.fromTo("#s3-evidence .sub",{opacity:0},{opacity:1,duration:0.5},1.45);
+    tl.set({}, {},9);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-03"] = tl;
+  </script>
+</template>
