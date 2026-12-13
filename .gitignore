@@ -1,0 +1,18 @@
+# Local OpenMontage checkout (kept separate from this repository)
+/.openmontage/
+
+# Credentials and Python environments
+.env
+**/.env
+.venv/
+**/.venv/
+__pycache__/
+*.py[cod]
+
+# Generated media and local production workspaces
+/youtube-documentary/renders/
+/youtube-documentary/assets/footage/
+/youtube-documentary/assets/downloads/
+/youtube-documentary/assets/audio/
+.DS_Store
+Thumbs.db
