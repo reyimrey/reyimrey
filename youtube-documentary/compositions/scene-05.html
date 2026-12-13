@@ -1,0 +1,45 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; color:#f0eadf; background:radial-gradient(ellipse at 50% 55%,#263239 0%,#11191e 50%,#080c0f 100%); }
+    .clip { position:absolute; inset:0; visibility:hidden; }
+    .kicker { font:700 21px Inter,Arial,sans-serif; letter-spacing:6px; text-transform:uppercase; color:#d49a4e; }
+    .headline { font:800 118px/.93 Oswald,Impact,sans-serif; letter-spacing:-2px; text-transform:uppercase; }
+    .timeline { position:absolute; left:150px; right:150px; top:690px; height:4px; background:linear-gradient(90deg,#d49a4e,#d49a4e66); transform-origin:left center; }
+    .point { position:absolute; top:674px; width:34px; height:34px; border:5px solid #d49a4e; border-radius:50%; background:#11191e; }
+    .date { position:absolute; top:735px; font:700 20px Inter,Arial,sans-serif; letter-spacing:2px; color:#d49a4e; white-space:nowrap; }
+    .event { position:absolute; top:780px; font:500 22px Inter,Arial,sans-serif; color:#c3cbc8; white-space:nowrap; }
+    .citation { position:absolute; left:130px; bottom:80px; font:600 23px Inter,Arial,sans-serif; letter-spacing:2px; color:#b4bfbd; }
+    .duration { position:absolute; right:130px; top:178px; font:700 20px Inter,Arial,sans-serif; letter-spacing:4px; color:#d49a4e; text-transform:uppercase; }
+  </style>
+  <div id="root" data-composition-id="scene-05" data-start="0" data-width="1920" data-height="1080">
+    <div id="s5-title" class="clip" data-start="0" data-duration="9" data-track-index="1">
+      <div class="kicker" style="position:absolute;left:130px;top:178px">A year-long criminal operation</div>
+      <div id="s5-headline" class="headline" style="position:absolute;left:120px;top:280px">The story did not<br>end at the warehouse.</div>
+      <div class="duration">About one year</div>
+    </div>
+    <div id="s5-timeline" class="clip" data-start="0" data-duration="9" data-track-index="0">
+      <div class="timeline"></div>
+      <div class="point" style="left:145px"></div>
+      <div class="point" style="left:900px"></div>
+      <div class="point" style="right:145px"></div>
+      <div class="date" style="left:145px">JUNE 2011</div>
+      <div class="event" style="left:145px">Plan formed</div>
+      <div class="date" style="left:900px">JULY 2012</div>
+      <div class="event" style="left:900px">Theft discovered</div>
+      <div class="date" style="right:145px">MARCH 31, 2022</div>
+      <div class="event" style="right:145px">Supreme Court decision</div>
+      <div class="citation">R. v. Vallières · 2022 SCC 10</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused:true });
+    tl.fromTo("#s5-headline",{x:-40,opacity:0},{x:0,opacity:1,duration:0.85,ease:"power3.out"},0.35);
+    tl.fromTo("#s5-title .duration",{y:-14,opacity:0},{y:0,opacity:1,duration:0.5,ease:"power2.out"},0.8);
+    tl.fromTo("#s5-timeline .timeline",{scaleX:0,transformOrigin:"left center"},{scaleX:1,duration:0.8,ease:"power2.out"},1.15);
+    tl.fromTo("#s5-timeline .point",{scale:0,opacity:0},{scale:1,opacity:1,duration:0.35,stagger:0.2,ease:"back.out(1.7)"},1.35);
+    tl.fromTo("#s5-timeline .date, #s5-timeline .event, #s5-timeline .citation",{y:12,opacity:0},{y:0,opacity:1,duration:0.5,stagger:0.1,ease:"power2.out"},1.7);
+    tl.set({}, {},9);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-05"] = tl;
+  </script>
+</template>
