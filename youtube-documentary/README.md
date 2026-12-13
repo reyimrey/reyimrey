@@ -1,64 +1,59 @@
-# YouTube Documentary — Production Workspace
+# Extraordinary True Stories — YouTube Production Workspace
 
-هذا المجلد هو مساحة العمل الخاصة بإنتاج أول وثائقي للقناة. الملفات مكتوبة أساساً بالإنجليزية لتكون جاهزة للاستعمال مع أدوات المونتاج ووكلاء البرمجة، مع توضيحات عربية عند الحاجة.
+**Active channel direction:** Extraordinary True Stories  
+**Promise:** real stories so strange, bold or unlikely that they sound invented — carefully researched and told as cinematic documentaries.
 
-## Episode 001
+## Active launch episode
 
-**Working title:** The Great Canadian Maple Syrup Heist  
-**Angle:** How 9,571 barrels of maple syrup disappeared from a Quebec warehouse — and how the case reached Canada's Supreme Court.  
-**Format:** Faceless, English-language cinematic documentary  
-**Target runtime:** 12–13 minutes  
-**Master:** 16:9, 1920×1080, 24 fps  
-**Narration:** Natural North American English, calm investigative delivery  
-**Visual language:** Documentary realism; archival material, restrained maps, evidence graphics, illustrative reenactments and purposeful motion design.
+**Episode 001:** *3 True Stories That Sound Completely Made Up*  
+**Target runtime:** 18–24 minutes  
+**Language:** Natural American English  
+**Audience:** US, Canada, UK and Australia  
+**Format:** Faceless cinematic documentary anthology  
+**Production engine:** OpenMontage through the existing GitHub/Codespaces project
 
-## Production status
+Active production folder:
 
-- [x] Select the story
-- [x] Establish a primary official source
-- [x] Create the research and fact-check sheet
-- [x] Draft the English narration
-- [x] Plan the storyboard and edit
-- [ ] Verify every final source asset and its usage rights
-- [ ] Record/generate and review the narration
-- [ ] Collect licensed footage and archival material
-- [ ] Build the edit
-- [ ] Run technical and editorial quality control
-- [ ] Approve the final master and thumbnail
-- [ ] Upload manually after channel-owner approval
+`episodes/001-three-true-stories/`
 
-**Important:** This GitHub workspace contains the production plan and source material. It is not itself a rendered video. No upload or publication is authorized by this project.
+Start with:
+- `01_RESEARCH_AND_FACT_CHECK.md`
+- `02_SCRIPT_EN.md`
+- `03_STORYBOARD.md`
+- `04_ASSET_AND_RIGHTS_LOG.md`
+- `05_OPENMONTAGE_EXECUTION_BRIEF.md`
+- `06_YOUTUBE_PACKAGE.md`
+- `07_PRODUCTION_STATUS.md`
 
-## Files
+## The three stories
 
-| File | Purpose |
-|---|---|
-| `01_RESEARCH_AND_FACT_CHECK.md` | Verified facts, timeline, source hierarchy and claims to avoid |
-| `02_SCRIPT_EN.md` | English narration draft with timecodes and visual cues |
-| `03_STORYBOARD.md` | Scene-by-scene visual plan |
-| `04_EDITING_BLUEPRINT.md` | Editing grammar, pacing, sound and export settings |
-| `05_ASSET_AND_RIGHTS_LOG.md` | Asset checklist and rights tracking |
-| `06_YOUTUBE_PACKAGE.md` | Titles, thumbnail direction, description and metadata |
-| `07_AGENT_WORKFLOW.md` | Instructions for Codex/Claude/GitHub-assisted production |
+1. **Poyais:** Gregor MacGregor promoted a fictional Central American state and sold bonds and land certificates. The underlying territory was real; the fabricated sovereign-state narrative and promised institutions must be explained accurately and with the Miskitu context preserved.
+2. **Cardiff Giant:** a carved figure presented as a petrified giant, discovered in New York in 1869 and exposed as a hoax.
+3. **Isabella Stewart Gardner Museum:** 13 works of art stolen in Boston in 1990; the case remains unsolved and the museum continues to display empty frames.
 
-## Non-negotiable editorial rules
+## Visual identity
 
-1. The Supreme Court of Canada record is the primary factual authority.
-2. Never invent dialogue, private thoughts, exact times, routes, camera footage or details absent from reliable sources.
-3. Label generated or recreated imagery as illustrative; never present it as original archival footage.
-4. Keep the difference clear between the stolen syrup's estimated market value (over C$18 million), Vallières's admitted resale income (C$10 million), his stated personal profit (about C$1 million), and the final fine (C$9,171,397.57).
-5. Do not use the unverified "3,000 tons" claim in the title. The primary court record identifies 9,571 barrels.
-6. Do not publish automatically. A human must review the full video, claims, rights, thumbnail and upload settings.
+Cinematic storytelling, not a motion-graphics presentation.
 
-## Primary source
+Editorial target mix:
+- 30% licensed real moving footage
+- 25% AI-generated cinematic illustrative reenactments
+- 20% genuine archival photographs and documents
+- 15% restrained maps, timelines and evidence graphics
+- 10% titles and transitions
 
-- Supreme Court of Canada, **R. v. Vallières, 2022 SCC 10**, Case in Brief:  
-  https://www.scc-csc.gc.ca/judgments-jugements/cb/2022/39162/
-- Official Supreme Court case docket, file 39162:  
-  https://www.scc-csc.gc.ca/cases-dossiers/search-recherche/39162/
-- Full reasons for judgment (official court decisions database):  
-  https://decisions.scc-csc.ca/scc-csc/scc-csc/en/item/19276/index.do
+These are creative targets, not measured footage already acquired. AI reenactments must be clearly distinguishable from archival evidence. No fake CCTV, fake news footage, fabricated documents or invented dialogue.
 
-## Repository note
+## Production rules
 
-The parent repository is public. Do not add passwords, API keys, private account data, personal documents or unlicensed media to this folder.
+- OpenMontage is the selected production system.
+- Do not use Creative Claw.
+- Use the existing Codespaces environment when available; do not create duplicate Codespaces.
+- Prefer free/public footage sources where available and verify rights per asset.
+- No paid model/provider without explicit user approval.
+- Do not publish to YouTube without explicit user approval.
+- Never claim that a video is rendered until the MP4 exists and has been inspected.
+
+## Legacy project
+
+The earlier *Great Canadian Maple Syrup Heist* project is paused and retained as a legacy project. Its research and files must not be deleted or confused with the active launch episode.
