@@ -1,0 +1,35 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; color:#f0eadf; background:radial-gradient(ellipse at 70% 52%,#322b20 0%,#191b1a 45%,#090d10 100%); }
+    .clip { position:absolute; inset:0; visibility:hidden; }
+    .kicker { font:700 21px Inter,Arial,sans-serif; letter-spacing:6px; text-transform:uppercase; color:#d49a4e; }
+    .number { font:800 235px/.9 Oswald,Impact,sans-serif; letter-spacing:-4px; color:#f0eadf; }
+    .label { font:700 32px Inter,Arial,sans-serif; letter-spacing:4px; text-transform:uppercase; color:#d49a4e; }
+    .sub { font:500 23px Inter,Arial,sans-serif; color:#b8b6ad; letter-spacing:1px; }
+    .amber-orb { position:absolute; right:240px; top:250px; width:450px; height:450px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#ffe2a2 0%,#d99b47 28%,#89511f 65%,#2c1b0f 100%); box-shadow:0 0 110px #d49a4e33,inset -35px -35px 70px #28180e88; }
+    .orbit { position:absolute; right:135px; top:340px; width:650px; height:260px; border:2px solid #d49a4e55; border-radius:50%; transform:rotate(-18deg); }
+    .rule { position:absolute; left:130px; top:690px; width:760px; height:3px; background:linear-gradient(90deg,#d49a4e,transparent); }
+  </style>
+  <div id="root" data-composition-id="scene-04" data-start="0" data-width="1920" data-height="1080">
+    <div id="s4-copy" class="clip" data-start="0" data-duration="9" data-track-index="1">
+      <div class="kicker" style="position:absolute;left:130px;top:178px">Estimated market value</div>
+      <div id="s4-number" class="number" style="position:absolute;left:110px;top:355px">C$18M+</div>
+      <div class="label" style="position:absolute;left:130px;top:660px">Worth more than</div>
+      <div class="sub" style="position:absolute;left:130px;top:735px">The stolen syrup's market value — not personal profit</div>
+      <div class="rule"></div>
+    </div>
+    <div id="s4-visual" class="clip" data-start="0" data-duration="9" data-track-index="0">
+      <div class="orbit"></div><div class="amber-orb" id="s4-orb"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused:true });
+    tl.fromTo("#s4-orb",{scale:0.72,opacity:0,y:25},{scale:1,opacity:1,y:0,duration:1.25,ease:"power3.out"},0.25);
+    tl.fromTo("#s4-number",{x:-35,opacity:0},{x:0,opacity:1,duration:0.85,ease:"power3.out"},0.55);
+    tl.fromTo("#s4-copy .label",{y:18,opacity:0},{y:0,opacity:1,duration:0.5,ease:"power2.out"},1.05);
+    tl.fromTo("#s4-copy .sub",{opacity:0},{opacity:1,duration:0.45},1.4);
+    tl.set({}, {},9);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-04"] = tl;
+  </script>
+</template>
